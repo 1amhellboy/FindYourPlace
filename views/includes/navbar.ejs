@@ -1,0 +1,84 @@
+<style>
+  .btn-search{
+    font-size: 16px;
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+  }
+  .btn-search:hover{
+    background-color: #fe424d;
+    color: #fff;
+  }
+  .btn-search i{
+    display: inline;
+    margin-right: 3px;
+  }
+  .search-box {
+    width: 350px;   /* make it as wide as you want */
+    border-radius: 25px;
+  }
+  .only-bt{
+    background-color: #fff;
+    color: #fe424d;
+    border: none;
+    border-radius: 25px;
+  }
+  .signup{
+    margin-right: 4px;
+  }
+.small-btn {
+  font-size: 15px;    /* smaller text */
+  padding: 4px 10px;  /* less padding */
+  border-radius: 25px; /* keep pill shape */
+}
+
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+
+        <div class="navbar-nav">
+          <!-- <a class="nav-link active" href="/">Home</a> -->
+          <a class="nav-link" href="/listings">Explore</a>
+          <% if(currUser) {%>
+          <!-- <a class="nav-link" href="/listings/new">Add Listing</a> -->
+          <%}%>
+        </div>
+
+
+        <div class="search ms-auto">
+          <form class="d-flex" role="search">
+            <input class="form-control me-2 search-box" type="search" placeholder="Search destination" aria-label="Search"/>
+            <button class="btn btn-search " type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+          </form>
+        </div>
+
+
+
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="/listings/new">Add Listing</a>  
+          <% if(!currUser) {%>
+          <a class="nav-link" href="/user/signup">Sign up</a>
+          <a class="nav-link" href="/user/login">Login</a>
+          <!-- <form action="/user/signup" method="GET">
+            <button class="btn btn-search signup small-btn">Sign up</button>
+          </form>
+          <form  action="/user/login" method="GET">
+            <button class="btn only-bt small-btn">Login</button>
+          </form> -->
+          <!-- <a class="nav-link" href="/user/signup">Sign up</a> -->
+          <!-- <a class="nav-link" href="/user/login">Login</a> -->
+          <% }%>
+          <% if(currUser) {%>
+          <a class="nav-link" href="/user/logout">Logout</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </nav>
